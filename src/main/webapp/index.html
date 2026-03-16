@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人电子简历 | 2026届电子商务毕业生</title>
+    <meta name="description" content="基于 Java Web 的个人电子简历网站示例，适用于 2026 届电子商务专业毕业生。">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-api-url="api/resume">
+<header class="site-header">
+    <div class="container nav-shell">
+        <a class="brand" href="#top">Resume.</a>
+        <nav class="nav" id="site-nav">
+            <a href="#about">概览</a>
+            <a href="#education">教育背景</a>
+            <a href="#skills">技能</a>
+            <a href="#projects">项目</a>
+            <a href="#experience">经历</a>
+            <a href="#contact">联系我</a>
+        </nav>
+        <button id="themeToggle" class="ghost-btn" type="button" aria-label="切换主题">深色</button>
+    </div>
+</header>
+
+<main id="top">
+    <section class="hero container card">
+        <div>
+            <span class="eyebrow">JAVA WEB · PERSONAL RESUME</span>
+            <h1 id="name">加载中...</h1>
+            <p class="hero-title" id="title"></p>
+            <p class="hero-tagline" id="tagline"></p>
+            <p class="hero-summary" id="summary"></p>
+            <div class="hero-actions">
+                <a class="primary-btn" href="#contact">立即联系</a>
+                <a class="ghost-btn" href="#projects">查看项目</a>
+            </div>
+        </div>
+        <aside class="hero-side">
+            <div class="avatar">EC</div>
+            <div class="target-box">
+                <span>求职方向</span>
+                <strong id="targetRole"></strong>
+            </div>
+        </aside>
+    </section>
+
+    <section class="container section-grid" id="about">
+        <div class="card section-main">
+            <div class="section-head">
+                <h2>个人优势</h2>
+                <p>用简洁结构展示你的核心竞争力。</p>
+            </div>
+            <ul class="strength-list" id="strengthList"></ul>
+        </div>
+        <div class="card section-side contact-mini">
+            <div class="section-head">
+                <h2>快速联系</h2>
+                <p>支持一键复制，便于投递时快速沟通。</p>
+            </div>
+            <div id="contactMini"></div>
+        </div>
+    </section>
+
+    <section class="container card" id="education">
+        <div class="section-head">
+            <h2>教育背景</h2>
+            <p>突出专业基础、排名和核心课程。</p>
+        </div>
+        <div class="education-grid">
+            <div>
+                <h3 id="school"></h3>
+                <p id="major"></p>
+                <p id="educationPeriod"></p>
+            </div>
+            <div class="education-meta">
+                <span id="gpa"></span>
+                <span id="ranking"></span>
+            </div>
+        </div>
+        <div>
+            <h4>核心课程</h4>
+            <div class="chip-list" id="courseList"></div>
+        </div>
+    </section>
+
+    <section class="container card" id="skills">
+        <div class="section-head">
+            <h2>技能画像</h2>
+            <p>按模块整理技能，方便 HR 快速浏览。</p>
+        </div>
+        <div class="skill-grid" id="skillGrid"></div>
+    </section>
+
+    <section class="container card" id="projects">
+        <div class="section-head">
+            <h2>项目经历</h2>
+            <p>点击卡片按钮可展开亮点，展示结果导向的项目表达。</p>
+        </div>
+        <div class="project-list" id="projectList"></div>
+    </section>
+
+    <section class="container card" id="experience">
+        <div class="section-head with-actions">
+            <div>
+                <h2>实践 / 校园经历</h2>
+                <p>可按类型筛选，快速切换查看实习和校园任职。</p>
+            </div>
+            <div class="filter-group" id="experienceFilters">
+                <button class="filter-btn active" data-filter="全部" type="button">全部</button>
+                <button class="filter-btn" data-filter="实习" type="button">实习</button>
+                <button class="filter-btn" data-filter="校园" type="button">校园</button>
+            </div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="container double-section">
+        <div class="card" id="certificates">
+            <div class="section-head">
+                <h2>证书与竞赛</h2>
+                <p>把证书、竞赛和荣誉整合展示。</p>
+            </div>
+            <div class="chip-list" id="certificateList"></div>
+            <div class="chip-list awards" id="awardList"></div>
+        </div>
+
+        <div class="card" id="contact">
+            <div class="section-head">
+                <h2>自我评价 & 联系方式</h2>
+                <p>最后一屏给出清晰行动入口。</p>
+            </div>
+            <ul class="evaluation-list" id="evaluationList"></ul>
+            <div class="contact-grid" id="contactGrid"></div>
+        </div>
+    </section>
+</main>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
+
